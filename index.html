@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANISH HANDMADE — Premium Leather Footwear</title>
+  <meta name="description" content="ANISH HANDMADE crafts bespoke, hand-stitched leather shoes of unparalleled quality. Explore our premium collection of oxford, loafer, derby and Chelsea boots." />
+  <meta name="keywords" content="handmade leather shoes, premium footwear, bespoke shoes, leather oxfords, luxury boots" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --brown-darkest:  #1a0e07;
+      --brown-dark:     #2c1a0e;
+      --brown-mid:      #4a2c1a;
+      --brown-rich:     #6b3d22;
+      --brown-warm:     #8b5a2b;
+      --brown-light:    #c4874a;
+      --gold-dark:      #8b6914;
+      --gold-mid:       #c9950c;
+      --gold-bright:    #f0b429;
+      --gold-light:     #fad461;
+      --cream:          #f5e6c8;
+      --cream-light:    #fdf6e9;
+      --text-primary:   #f5e6c8;
+      --text-muted:     #c4a97a;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--brown-darkest); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-mid); border-radius: 3px; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--brown-darkest);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 256px;
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.4;
+    }
+
+    #cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--gold-bright);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease;
+      mix-blend-mode: difference;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold-bright);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease;
+      opacity: 0.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(26,14,7,0.95) 0%, transparent 100%);
+      backdrop-filter: blur(4px);
+      transition: all 0.4s ease;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--cream);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .nav-logo span { color: var(--gold-bright); }
+
+    .nav-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .nav-ambassador {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.62rem;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      opacity: 0.88;
+      white-space: nowrap;
+      padding-left: 0.05em;
+    }
+    .nav-ambassador strong {
+      font-style: normal;
+      font-weight: 500;
+      color: var(--gold-bright);
+    }
+
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold-bright);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold-bright); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-bright)) !important;
+      color: var(--brown-darkest) !important;
+      padding: 10px 24px !important;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 20px rgba(201,149,12,0.35);
+    }
+    .nav-cta::after { display: none !important; }
+
+    /* HERO */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 200vh;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 50%, rgba(107,61,34,0.5) 0%, transparent 70%),
+        radial-gradient(ellipse 100% 60% at 50% 100%, rgba(26,14,7,1) 0%, transparent 50%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,149,12,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,149,12,0.06) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+    }
+
+    /* ── Hero shoe image ── */
+    #hero-shoe-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      width: clamp(340px, 55vw, 720px);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    #hero-shoe {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter:
+        drop-shadow(0 60px 120px rgba(0,0,0,0.92))
+        drop-shadow(0  0px  80px rgba(201,149,12,0.22))
+        drop-shadow(0 30px  50px rgba(0,0,0,0.75));
+      transform-origin: center center;
+    }
+
+    .hero-top-text {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 5;
+      pointer-events: none;
+      width: 90%;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 18px;
+      opacity: 0;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--cream);
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 80px rgba(240,180,41,0.15);
+      opacity: 0;
+    }
+    .hero-title em { font-style: italic; color: var(--gold-light); }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 20px;
+      opacity: 0;
+    }
+
+    .hero-label {
+      position: absolute;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      z-index: 5;
+      opacity: 0;
+    }
+    .hero-label-left  { left: 60px;  bottom: 80px; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .hero-label-right { right: 60px; bottom: 80px; writing-mode: vertical-rl; }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+    }
+    .scroll-indicator span { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold-bright), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; } 50% { opacity: 1; }
+    }
+
+    .float-el {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+      opacity: 0;
+    }
+
+    .leather-patch {
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--brown-mid), var(--brown-warm));
+      box-shadow: inset 0 1px 3px rgba(255,255,255,0.1), 0 8px 30px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .leather-patch::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(201,149,12,0.15);
+      border-radius: 2px;
+    }
+
+    .eyelet {
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--gold-light), var(--gold-dark));
+      box-shadow: 0 0 20px rgba(240,180,41,0.5), inset 0 1px 3px rgba(255,255,255,0.3);
+      position: relative;
+    }
+    .eyelet::after {
+      content: '';
+      position: absolute;
+      inset: 30%;
+      border-radius: 50%;
+      background: var(--brown-darkest);
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    .lace {
+      background: linear-gradient(90deg, var(--cream), rgba(245,230,200,0.6));
+      border-radius: 2px;
+    }
+
+    /* CRAFT BAND */
+    #craft-band {
+      position: relative;
+      background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-mid) 50%, var(--brown-dark) 100%);
+      border-top: 1px solid rgba(201,149,12,0.2);
+      border-bottom: 1px solid rgba(201,149,12,0.2);
+      padding: 60px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .craft-stat { text-align: center; position: relative; z-index: 1; }
+    .craft-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .craft-stat-num sup { font-size: 1.5rem; vertical-align: super; }
+    .craft-stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .craft-divider {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, transparent, rgba(201,149,12,0.4), transparent);
+    }
+
+    /* PRODUCTS */
+    #products {
+      padding: 120px 60px;
+      position: relative;
+      background: var(--brown-darkest);
+    }
+    #products::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-mid), transparent);
+    }
+
+    .section-header { text-align: center; margin-bottom: 80px; }
+    .section-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+    .section-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-bright), transparent);
+      margin: 28px auto 0;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      position: relative;
+      background: linear-gradient(145deg, var(--brown-dark), var(--brown-darkest));
+      border: 1px solid rgba(201,149,12,0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), box-shadow 0.4s cubic-bezier(0.23,1,0.32,1), border-color 0.4s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 40px rgba(201,149,12,0.15);
+      border-color: rgba(201,149,12,0.45);
+    }
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-mid), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .product-card:hover::before { opacity: 1; }
+
+    .product-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      background: linear-gradient(145deg, var(--brown-mid), var(--brown-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-image-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+      filter: brightness(0.9) contrast(1.05) saturate(1.1);
+    }
+    .product-card:hover .product-image-wrap img { transform: scale(1.06); }
+
+    .shoe-illustration { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+    .shoe-svg-wrap {
+      width: 220px; height: 180px;
+      position: relative;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+      transition: transform 0.6s cubic-bezier(0.23,1,0.32,1);
+    }
+    .product-card:hover .shoe-svg-wrap { transform: scale(1.08) rotate(-3deg); }
+
+    .product-badge {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold-bright));
+      color: var(--brown-darkest);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .product-info { padding: 28px 28px 32px; }
+    .product-category {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 8px;
+    }
+    .brand-badge {
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+      font-weight: 600;
+      display: block;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .product-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .product-price { display: flex; flex-direction: column; }
+    .product-price-label { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); }
+    .product-price-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+    .product-price-value span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: linear-gradient(135deg, #128C7E, #25D366);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.25);
+      flex-shrink: 0;
+    }
+    .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.4); }
+    .whatsapp-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* PROCESS */
+    #process {
+      padding: 120px 60px;
+      background: linear-gradient(180deg, var(--brown-darkest) 0%, var(--brown-dark) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(201,149,12,0.1);
+      border: 1px solid rgba(201,149,12,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .process-step {
+      background: var(--brown-dark);
+      padding: 48px 32px;
+      transition: background 0.4s ease;
+    }
+    .process-step:hover { background: var(--brown-mid); }
+    .process-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(201,149,12,0.15);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    .process-icon { font-size: 1.8rem; margin-bottom: 16px; }
+    .process-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .process-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+
+    /* CONTACT */
+    #contact {
+      padding: 120px 60px;
+      background: var(--brown-darkest);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-mid), transparent);
+    }
+    .contact-glow {
+      position: absolute;
+      width: 500px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,149,12,0.08), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .contact-content { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .contact-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .contact-brand em { color: var(--gold-light); font-style: italic; }
+    .contact-tagline {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .contact-phone-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, var(--brown-dark), var(--brown-mid));
+      border: 1px solid rgba(201,149,12,0.25);
+      border-radius: 4px;
+      padding: 20px 40px;
+      margin-bottom: 40px;
+      transition: all 0.3s ease;
+    }
+    .contact-phone-wrap:hover { border-color: rgba(201,149,12,0.6); box-shadow: 0 0 40px rgba(201,149,12,0.15); }
+    .contact-phone-icon { font-size: 1.4rem; }
+    .contact-phone-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      letter-spacing: 0.05em;
+    }
+    .contact-phone-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+    .contact-whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #075E54, #128C7E);
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 3px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 30px rgba(37,211,102,0.2);
+    }
+    .contact-whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 50px rgba(37,211,102,0.35); }
+    .contact-whatsapp-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+    footer {
+      background: var(--brown-darkest);
+      border-top: 1px solid rgba(201,149,12,0.1);
+      padding: 30px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-copy { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em; }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--gold-bright); letter-spacing: 0.2em; }
+
+    /* LOADER */
+    #loader {
+      position: fixed; inset: 0;
+      z-index: 9500;
+      background: var(--brown-darkest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .loader-logo { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; letter-spacing: 0.3em; color: var(--cream); }
+    .loader-logo span { color: var(--gold-bright); }
+    .loader-bar-wrap { width: 200px; height: 1px; background: rgba(201,149,12,0.2); position: relative; overflow: hidden; }
+    .loader-bar {
+      position: absolute;
+      top: 0; left: -100%; height: 100%;
+      background: linear-gradient(to right, transparent, var(--gold-bright), transparent);
+      animation: loaderSweep 1.5s ease-in-out forwards;
+    }
+    @keyframes loaderSweep { 0% { left: -100%; } 100% { left: 100%; } }
+    .loader-text { font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--text-muted); }
+
+    .reveal { opacity: 0; transform: translateY(30px); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); transition: opacity 0.8s ease, transform 0.8s ease; }
+
+    @media (max-width: 1024px) {
+      nav { padding: 18px 30px; }
+      .nav-links { gap: 24px; }
+      #products, #process, #contact { padding: 80px 30px; }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 24px 30px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-label { display: none; }
+      #craft-band { padding: 40px 20px; }
+      .craft-divider { display: none; }
+      .products-grid { grid-template-columns: 1fr; gap: 20px; }
+      .process-grid { grid-template-columns: 1fr; }
+      #products, #process, #contact { padding: 60px 20px; }
+      #hero-shoe-wrap { display: block; visibility: visible; will-change: transform, opacity; z-index: 10; }
+      #hero-shoe { display: block; visibility: visible; }
+      .hero-sticky { display: flex; visibility: visible; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">ANISH <span>HANDMADE</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Crafting Experience…</div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="navbar">
+  <div class="nav-logo-wrap">
+    <a href="#" class="nav-logo">ANISH <span>HANDMADE</span></a>
+    <p class="nav-ambassador">Brand Ambassador: <strong>Tabassum Naeem</strong></p>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#products">Collection</a></li>
+    <li><a href="#process">Craft</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://wa.me/923434509002" target="_blank" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-sticky">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-grid"></div>
+    <!-- Hero Shoe Image -->
+    <div id="hero-shoe-wrap">
+      <img id="hero-shoe"
+           src="hero_black_shoe.png"
+           alt="Premium Black Leather Oxford Dress Shoe — ANISH HANDMADE"
+           draggable="false" />
+    </div>
+
+    <!-- Floating Leather Patches -->
+    <div class="float-el leather-patch" id="fp1" style="width:80px;height:55px;top:18%;left:8%;transform:rotate(-15deg);"></div>
+    <div class="float-el leather-patch" id="fp2" style="width:50px;height:35px;top:70%;left:6%;transform:rotate(22deg);"></div>
+    <div class="float-el leather-patch" id="fp3" style="width:65px;height:45px;top:25%;right:9%;transform:rotate(10deg);"></div>
+    <div class="float-el leather-patch" id="fp4" style="width:40px;height:28px;top:72%;right:7%;transform:rotate(-8deg);"></div>
+    <div class="float-el leather-patch" id="fp5" style="width:90px;height:30px;top:40%;left:4%;transform:rotate(-5deg);"></div>
+    <div class="float-el leather-patch" id="fp6" style="width:55px;height:38px;top:55%;right:5%;transform:rotate(18deg);"></div>
+
+    <!-- Gold Eyelets -->
+    <div class="float-el eyelet" id="ey1" style="width:22px;height:22px;top:22%;left:20%;"></div>
+    <div class="float-el eyelet" id="ey2" style="width:16px;height:16px;top:65%;left:15%;"></div>
+    <div class="float-el eyelet" id="ey3" style="width:26px;height:26px;top:30%;right:20%;"></div>
+    <div class="float-el eyelet" id="ey4" style="width:18px;height:18px;top:75%;right:18%;"></div>
+    <div class="float-el eyelet" id="ey5" style="width:14px;height:14px;top:10%;left:35%;"></div>
+    <div class="float-el eyelet" id="ey6" style="width:20px;height:20px;top:85%;right:35%;"></div>
+    <div class="float-el eyelet" id="ey7" style="width:12px;height:12px;top:12%;right:30%;"></div>
+    <div class="float-el eyelet" id="ey8" style="width:24px;height:24px;top:80%;left:28%;"></div>
+
+    <!-- Lace strings -->
+    <div class="float-el lace" id="lc1" style="width:100px;height:3px;top:35%;left:3%;transform:rotate(-20deg);opacity:0;"></div>
+    <div class="float-el lace" id="lc2" style="width:70px;height:2px;top:60%;right:4%;transform:rotate(15deg);opacity:0;"></div>
+    <div class="float-el lace" id="lc3" style="width:50px;height:2px;top:15%;left:25%;transform:rotate(5deg);opacity:0;"></div>
+
+    <!-- Hero Text -->
+    <div class="hero-top-text">
+      <div class="hero-eyebrow" id="hero-eyebrow">Est. Since Generations &nbsp;&middot;&nbsp; Pure Leather &nbsp;&middot;&nbsp; Handcrafted</div>
+      <h1 class="hero-title" id="hero-title"><em>ANISH</em><br>HANDMADE</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Where Every Stitch Tells a Story</p>
+    </div>
+
+    <div class="hero-label hero-label-left" id="hleft">Premium Leather Artisans &mdash; Pakistan</div>
+    <div class="hero-label hero-label-right" id="hright">Handcrafted Since Generations</div>
+
+    <div class="scroll-indicator" id="scroll-ind">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<div id="craft-band">
+  <div class="craft-stat reveal"><div class="craft-stat-num">100<sup>%</sup></div><div class="craft-stat-label">Pure Leather</div></div>
+  <div class="craft-divider"></div>
+  <div class="craft-stat reveal"><div class="craft-stat-num">48<sup>+</sup></div><div class="craft-stat-label">Stitching Hours</div></div>
+  <div class="craft-divider"></div>
+  <div class="craft-stat reveal"><div class="craft-stat-num">500<sup>+</sup></div><div class="craft-stat-label">Happy Clients</div></div>
+  <div class="craft-divider"></div>
+  <div class="craft-stat reveal"><div class="craft-stat-num">12<sup>+</sup></div><div class="craft-stat-label">Shoe Styles</div></div>
+  <div class="craft-divider"></div>
+  <div class="craft-stat reveal"><div class="craft-stat-num">3<sup>rd</sup></div><div class="craft-stat-label">Generation Craft</div></div>
+</div>
+
+<section id="products">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Our Collection</div>
+    <h2 class="section-title">The <em>Finest</em> Leather Footwear</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="products-grid">
+    <!-- Card 1 -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img src="shoe_oxford.png" alt="Classic Brown Oxford Shoe" loading="lazy" />
+        <div class="product-badge">Bestseller</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Oxford</div>
+        <div class="brand-badge">ANISH HANDMADE</div>
+        <div class="product-name">The Heritage Oxford</div>
+        <p class="product-desc">Hand-stitched full-grain leather oxford with burnished toe cap and gold eyelets. A timeless silhouette refined over generations.</p>
+        <div class="product-footer">
+          <div class="product-price">
+            <div class="product-price-label">Starting from</div>
+            <div class="product-price-value">8,500 <span>PKR</span></div>
+          </div>
+          <a href="https://wa.me/923434509002?text=Hello!%20I%27m%20interested%20in%20the%20Heritage%20Oxford%20from%20ANISH%20HANDMADE." target="_blank" class="whatsapp-btn" id="order-oxford">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img src="shoe_loafer.png" alt="Luxury Leather Loafer" loading="lazy" />
+        <div class="product-badge">New Arrival</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Loafer</div>
+        <div class="brand-badge">ANISH HANDMADE</div>
+        <div class="product-name">The Cognac Loafer</div>
+        <p class="product-desc">Smooth calfskin cognac penny loafer with gold bit hardware. Effortlessly elegant, built for comfort and lasting impressions.</p>
+        <div class="product-footer">
+          <div class="product-price">
+            <div class="product-price-label">Starting from</div>
+            <div class="product-price-value">7,200 <span>PKR</span></div>
+          </div>
+          <a href="https://wa.me/923434509002?text=Hello!%20I%27m%20interested%20in%20the%20Cognac%20Loafer%20from%20ANISH%20HANDMADE." target="_blank" class="whatsapp-btn" id="order-loafer">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 — Chelsea Boot -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img src="shoe_chelsea.png" alt="Dark Brown Leather Chelsea Boot — ANISH HANDMADE" loading="lazy" />
+        <div class="product-badge">Handcrafted</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Chelsea Boot</div>
+        <div class="brand-badge">ANISH HANDMADE</div>
+        <div class="product-name">The Dark Chelsea</div>
+        <p class="product-desc">Full-grain dark chocolate leather Chelsea boot with elastic side gores, stacked leather heel, and Goodyear-welted sole. Rugged elegance built to outlast decades of wear.</p>
+        <div class="product-footer">
+          <div class="product-price">
+            <div class="product-price-label">Starting from</div>
+            <div class="product-price-value">11,000 <span>PKR</span></div>
+          </div>
+          <a href="https://wa.me/923434509002?text=Hello!%20I%27m%20interested%20in%20the%20Dark%20Chelsea%20Boot%20from%20ANISH%20HANDMADE." target="_blank" class="whatsapp-btn" id="order-chelsea">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 — Mahogany Derby -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img src="shoe_derby.png" alt="Mahogany Brown Leather Derby Shoe — ANISH HANDMADE" loading="lazy" />
+      </div>
+      <div class="product-info">
+        <div class="product-category">Derby</div>
+        <div class="brand-badge">ANISH HANDMADE</div>
+        <div class="product-name">The Mahogany Derby</div>
+        <p class="product-desc">Open-laced mahogany derby with burnished brogue medallion, four pairs of solid brass eyelets, and a Goodyear-welted leather sole. Refined versatility for every occasion.</p>
+        <div class="product-footer">
+          <div class="product-price">
+            <div class="product-price-label">Starting from</div>
+            <div class="product-price-value">9,500 <span>PKR</span></div>
+          </div>
+          <a href="https://wa.me/923434509002?text=Hello!%20I%27m%20interested%20in%20the%20Mahogany%20Derby%20from%20ANISH%20HANDMADE." target="_blank" class="whatsapp-btn" id="order-derby">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5 — Double Monk Strap -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img src="shoe_monk.png" alt="Caramel Leather Double Monk Strap — ANISH HANDMADE" loading="lazy" />
+        <div class="product-badge">Exclusive</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">Monk Strap</div>
+        <div class="brand-badge">ANISH HANDMADE</div>
+        <div class="product-name">The Gold Monk</div>
+        <p class="product-desc">Caramel full-grain leather double monk strap with heavy gold-toned hardware buckles and a mirror-burnished toe cap. Bold, commanding, and unmistakably handcrafted.</p>
+        <div class="product-footer">
+          <div class="product-price">
+            <div class="product-price-label">Starting from</div>
+            <div class="product-price-value">12,500 <span>PKR</span></div>
+          </div>
+          <a href="https://wa.me/923434509002?text=Hello!%20I%27m%20interested%20in%20the%20Gold%20Monk%20Strap%20from%20ANISH%20HANDMADE." target="_blank" class="whatsapp-btn" id="order-monk">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6 — Wingtip Brogue -->
+    <div class="product-card reveal">
+      <div class="product-image-wrap">
+        <img src="shoe_brogue.png" alt="Black Wingtip Brogue Oxford — ANISH HANDMADE" loading="lazy" />
+      </div>
+      <div class="product-info">
+        <div class="product-category">Brogue</div>
+        <div class="brand-badge">ANISH HANDMADE</div>
+        <div class="product-name">The Espresso Brogue</div>
+        <p class="product-desc">Full wingtip brogue in deep espresso black leather with hand-punched perforations across the W-seam and toe cap, cream waxed laces, and Goodyear-welted sole. Craftsmanship as art.</p>
+        <div class="product-footer">
+          <div class="product-price">
+            <div class="product-price-label">Starting from</div>
+            <div class="product-price-value">10,500 <span>PKR</span></div>
+          </div>
+          <a href="https://wa.me/923434509002?text=Hello!%20I%27m%20interested%20in%20the%20Espresso%20Brogue%20from%20ANISH%20HANDMADE." target="_blank" class="whatsapp-btn" id="order-brogue">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Order Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Our Process</div>
+    <h2 class="section-title">The <em>Art</em> of Craftsmanship</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="process-number">01</div>
+      <div class="process-icon">&#x1F404;</div>
+      <div class="process-title">Leather Selection</div>
+      <p class="process-desc">We source only the finest full-grain leathers from certified tanneries, chosen for texture, durability and richness of tone.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">02</div>
+      <div class="process-icon">&#x2702;&#xFE0F;</div>
+      <div class="process-title">Precision Cutting</div>
+      <p class="process-desc">Each piece is hand-cut using traditional patterns refined over generations, ensuring perfect proportions and zero material waste.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">03</div>
+      <div class="process-icon">&#x1F9F5;</div>
+      <div class="process-title">Hand Stitching</div>
+      <p class="process-desc">Waxed linen thread, hand-stitched using the saddle stitch &mdash; a technique that outlasts machine stitching by decades.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="process-number">04</div>
+      <div class="process-icon">&#x2728;</div>
+      <div class="process-title">Finishing &amp; Polish</div>
+      <p class="process-desc">Edge painted, burnished and hand-polished to a mirror shine. Every shoe is inspected before it reaches your hands.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-glow"></div>
+  <div class="contact-content reveal">
+    <div class="contact-brand"><em>ANISH</em> HANDMADE</div>
+    <div class="contact-tagline">Bespoke Leather Footwear &middot; Made in Pakistan</div>
+    <div class="contact-phone-wrap">
+      <div class="contact-phone-icon">&#x1F4DE;</div>
+      <div>
+        <div class="contact-phone-num">0343 &mdash; 4509002</div>
+        <div class="contact-phone-label">Call or WhatsApp to Order</div>
+      </div>
+    </div>
+    <br/>
+    <a href="https://wa.me/923434509002?text=Hello%20ANISH%20HANDMADE!%20I%27d%20like%20to%20inquire%20about%20your%20leather%20shoes." target="_blank" class="contact-whatsapp-btn" id="contact-whatsapp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">&copy; 2025 ANISH HANDMADE. All rights reserved.</div>
+  <div class="footer-brand">ANISH HANDMADE</div>
+  <div class="footer-copy">Crafted with &#10084;&#65039; in Pakistan</div>
+</footer>
+
+<script>
+/* CURSOR */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top  = mouseY + 'px';
+});
+
+(function animRing() {
+  ringX += (mouseX - ringX) * 0.12;
+  ringY += (mouseY - ringY) * 0.12;
+  ring.style.left = ringX + 'px';
+  ring.style.top  = ringY + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.product-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform='translate(-50%,-50%) scale(2)'; ring.style.width='60px'; ring.style.height='60px'; ring.style.opacity='0.4'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform='translate(-50%,-50%) scale(1)'; ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='0.6'; });
+});
+
+/* LOADER */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    gsap.to('#loader', { opacity: 0, duration: 0.8, ease: 'power2.inOut',
+      onComplete: () => { document.getElementById('loader').style.display='none'; initHero(); }
+    });
+  }, 1800);
+});
+
+/* ═══════════════════════════════════════════════════════
+   GSAP — SHOE IMAGE ANIMATIONS
+   ═══════════════════════════════════════════════════════ */
+gsap.registerPlugin(ScrollTrigger);
+
+// Force ScrollTrigger normalization globally to prevent touch freeze issues and enable smooth scrolling on mobile
+ScrollTrigger.normalizeScroll({
+  allowClicks: true
+});
+
+const shoeWrap = document.getElementById('hero-shoe-wrap');
+const shoeImg  = document.getElementById('hero-shoe');
+
+/* Set initial hero text states */
+gsap.set(['#hero-eyebrow','#hero-title','#hero-subtitle','#hleft','#hright','#scroll-ind'], { opacity:0, y:20 });
+gsap.set('.float-el', { opacity: 0 });
+gsap.set(shoeWrap, { opacity: 0, scale: 1.15, y: 40 });
+
+/* initHero — called after loader fades out */
+function initHero() {
+  /* Hero text stagger */
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.to('#hero-eyebrow',  { opacity: 1, y: 0, duration: 0.9, delay: 0.1 })
+    .to('#hero-title',    { opacity: 1, y: 0, duration: 1.1 }, '-=0.5')
+    .to('#hero-subtitle', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+    .to('#hleft',         { opacity: 1, duration: 0.8 }, '-=0.4')
+    .to('#hright',        { opacity: 1, duration: 0.8 }, '-=0.6')
+    .to('#scroll-ind',    { opacity: 1, duration: 0.8 }, '-=0.4');
+
+  /* Shoe entrance — dramatic drop-in with bounce */
+  gsap.to(shoeWrap, {
+    opacity: 1, scale: 1, y: 0,
+    duration: 1.4, ease: 'back.out(1.4)', delay: 0.3,
+    onComplete: () => {
+      // Start the idle bobbing/rocking and scroll trigger animations after entrance finishes!
+      initScrollAndIdleAnimations();
+    }
+  });
+
+  /* Float elements reveal + perpetual bob */
+  gsap.utils.toArray('.float-el').forEach((el, i) => {
+    gsap.to(el, { opacity: 0.85, duration: 1.2, delay: 1.2 + i * 0.08, ease: 'power2.out' });
+    const amp = 10 + Math.random() * 22;
+    const dur = 3  + Math.random() * 3;
+    gsap.to(el, {
+      y: `+=${amp}`, rotation: `+=${(Math.random()-0.5)*18}`,
+      duration: dur, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * 0.25
+    });
+  });
+  /* Lace opacity */
+  ['#lc1','#lc2','#lc3'].forEach((id, i) => {
+    gsap.to(id, { opacity: 0.35 + i * 0.05, duration: 1, delay: 2 + i * 0.2 });
+  });
+}
+
+function initScrollAndIdleAnimations() {
+  /* 1. Idle anti-gravity float & rocking on the inner image element (shoeImg) to avoid timeline property conflicts on the wrapper */
+  gsap.to(shoeImg, {
+    y: -22,
+    duration: 3.4,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1
+  });
+
+  gsap.to(shoeImg, {
+    rotation: 2.5,
+    duration: 4.2,
+    ease: 'sine.inOut',
+    yoyo: true,
+    repeat: -1
+  });
+
+  /* 2. Scroll-driven: rotate + scale down + glide off (applied to shoeWrap container) */
+  const scrollTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 1.0,
+      pin: '.hero-sticky', // Pin the sticky container during scroll for solid support across mobile and desktop
+      pinSpacing: false,
+      invalidateOnRefresh: true
+    }
+  });
+
+  scrollTl.to(shoeWrap, {
+    y: () => window.innerHeight * 0.55,
+    scale: 0.48,
+    rotation: 38,
+    ease: 'none'
+  }, 0);
+
+  // Fade out opacity by 60% of the timeline
+  scrollTl.to(shoeWrap, {
+    opacity: 0,
+    duration: 0.6,
+    ease: 'none'
+  }, 0);
+
+  // S-drift for x: curve out to 80px and back to 0
+  scrollTl.to(shoeWrap, {
+    x: 80,
+    duration: 0.5,
+    ease: 'sine.inOut'
+  }, 0)
+  .to(shoeWrap, {
+    x: 0,
+    duration: 0.5,
+    ease: 'sine.inOut'
+  }, 0.5);
+}
+
+/* Scroll reveal */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in-view'), i * 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+/* Mouse parallax on float elements + gentle shoe parallax */
+document.addEventListener('mousemove', e => {
+  const cx = (e.clientX / window.innerWidth  - 0.5);
+  const cy = (e.clientY / window.innerHeight - 0.5);
+  document.querySelectorAll('.float-el').forEach((el, i) => {
+    const d = 0.5 + (i % 4) * 0.3;
+    el.style.marginLeft = (cx * 25 * d) + 'px';
+    el.style.marginTop  = (cy * 18 * d) + 'px';
+  });
+  // Subtle parallax on shoeImg instead of shoeWrap to avoid ScrollTrigger conflict
+  gsap.to(shoeImg, {
+    x: cx * 28,
+    y: cy * 16,
+    duration: 1.2,
+    ease: 'power2.out',
+    overwrite: 'auto'
+  });
+});
+
+/* Nav transparency */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 80) {
+    nav.style.background    = 'rgba(26,14,7,0.97)';
+    nav.style.backdropFilter= 'blur(12px)';
+    nav.style.borderBottom  = '1px solid rgba(201,149,12,0.15)';
+  } else {
+    nav.style.background    = 'linear-gradient(to bottom,rgba(26,14,7,0.95) 0%,transparent 100%)';
+    nav.style.borderBottom  = 'none';
+  }
+});
+</script>
+</body>
+</html>
